@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Buddy - Manage Expense</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1><i class="bi bi-wallet2"></i> Budget Buddy</h1><p>Manage your money in a simple way</p></header>
+<nav class="navbar-lite">
+<a href="login.html"><i class="bi bi-lock"></i> Login</a>
+<a href="home.html"><i class="bi bi-house-door"></i> Home</a>
+<a href="expense.html"><i class="bi bi-credit-card"></i> Manage Expense</a>
+<a href="about.html"><i class="bi bi-info-circle"></i> About Us</a>
+<a href="https://share.synthesia.io/2abc020b-36d2-4c2a-b66e-a2626287ba29" target="_blank" rel="noopener"><i class="bi bi-play-circle"></i> Watch Video</a>
+</nav><main class="container">
+
+<section><h2>Expense Management</h2><form id="expenseForm">
+<div class="mb-3"><label for="expenseName" class="form-label">Expense Name:</label><input class="form-control" id="expenseName" placeholder="Example: Food" required></div>
+<div class="mb-3"><label for="amount" class="form-label">Amount (₹):</label><input class="form-control" id="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required></div>
+<div class="mb-3"><label for="category" class="form-label">Category:</label><select class="form-select" id="category"><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Other</option></select></div>
+<div class="mb-3"><label for="expenseDate" class="form-label">Date:</label><input class="form-control" id="expenseDate" type="date" required></div>
+<button class="btn btn-success" type="submit"><i class="bi bi-plus-circle"></i> Add Expense</button> <span id="message" role="status"></span></form></section>
+<section><h2>Expense List</h2><div class="table-responsive"><table class="table table-bordered table-hover"><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Amount</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><strong>Total Expenses: <span id="total">₹0.00</span></strong></p><p class="small text-muted">Entries are saved in this browser on this device.</p></section>
+<script>
+const KEY="budgetBuddyExpenses"; let expenses=JSON.parse(localStorage.getItem(KEY)||"[]");
+const dateInput=document.getElementById("expenseDate"); const today=new Date();
+dateInput.value=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){document.getElementById("rows").innerHTML=expenses.map(e=>`<tr><td>${new Date(e.date+"T00:00:00").toLocaleDateString("en-IN")}</td><td>${safe(e.name)}</td><td>${safe(e.category)}</td><td>₹${Number(e.amount).toFixed(2)}</td><td><button class="btn btn-sm btn-outline-danger" onclick="removeExpense('${e.id}')" aria-label="Delete expense"><i class="bi bi-trash"></i></button></td></tr>`).join("");document.getElementById("total").textContent="₹"+expenses.reduce((s,e)=>s+Number(e.amount),0).toFixed(2);}
+function removeExpense(id){expenses=expenses.filter(e=>e.id!==id);localStorage.setItem(KEY,JSON.stringify(expenses));render();}
+document.getElementById("expenseForm").addEventListener("submit",function(ev){ev.preventDefault();const name=document.getElementById("expenseName").value.trim(),amount=Number(document.getElementById("amount").value),category=document.getElementById("category").value,date=dateInput.value;if(!name||amount<=0||!date){document.getElementById("message").textContent="Enter a valid name, amount and date.";return;}expenses.push({id:String(Date.now())+Math.random(),name,amount,category,date});localStorage.setItem(KEY,JSON.stringify(expenses));render();this.reset();dateInput.value=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");document.getElementById("message").textContent="Expense added successfully.";});
+render();
+</script></main><footer><p>Budget Buddy &copy; 2026</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>

@@ -1,0 +1,262 @@
+/* Budget Buddy - simple responsive styling for desktop, tablet and mobile */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: #f5f7fa;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #333;
+    line-height: 1.6;
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+header {
+    background: #2e8b57;
+    color: white;
+    padding: 20px 12px;
+    text-align: center;
+    border-bottom: 3px solid #226b43;
+}
+
+header h1 {
+    margin: 0 0 5px;
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+}
+
+header p {
+    margin: 0;
+}
+
+.navbar-lite {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 10px;
+    background: #dff0e5;
+    padding: 12px 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #b7d8c2;
+}
+
+.navbar-lite a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #226b43;
+    text-decoration: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.navbar-lite a:hover,
+.navbar-lite a:focus {
+    color: #111;
+    background: #c8e6d2;
+    text-decoration: underline;
+}
+
+main.container {
+    width: min(100% - 32px, 960px);
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    border: 1px solid #e0e5e9;
+    border-radius: 7px;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .035);
+}
+
+h1,
+h2 {
+    text-align: center;
+}
+
+h2 {
+    color: #226b43;
+    margin-bottom: 18px;
+}
+
+h3 {
+    color: #226b43;
+}
+
+.form-control,
+.form-select {
+    width: 100%;
+    min-height: 42px;
+    border-color: #cbd5cf;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2e8b57;
+    box-shadow: 0 0 0 .2rem rgba(46, 139, 87, .15);
+}
+
+.btn-success {
+    background: #2e8b57;
+    border-color: #2e8b57;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background: #226b43;
+    border-color: #226b43;
+}
+
+/* Tables stay readable on small screens and scroll horizontally if needed. */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #dff0e5 !important;
+    color: #226b43 !important;
+}
+
+th,
+td {
+    vertical-align: middle;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    padding: 15px 12px;
+    background: #dff0e5;
+    color: #226b43;
+}
+
+footer p {
+    margin: 3px;
+}
+
+/* Tablet and smaller laptop windows */
+@media (max-width: 768px) {
+    .navbar-lite {
+        gap: 5px;
+        padding: 10px 8px;
+    }
+
+    .navbar-lite a {
+        padding: 8px 9px;
+        font-size: 15px;
+    }
+
+    main.container {
+        width: calc(100% - 24px);
+    }
+
+    section {
+        margin: 14px auto;
+        padding: 18px;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    header {
+        padding: 16px 10px;
+    }
+
+    header h1 {
+        font-size: 1.55rem;
+    }
+
+    header p {
+        font-size: 0.92rem;
+    }
+
+    .navbar-lite {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        padding: 8px;
+        margin-bottom: 12px;
+    }
+
+    .navbar-lite a {
+        width: 100%;
+        margin: 0;
+        padding: 9px 4px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    /* Let the last navigation item use the full row when needed. */
+    .navbar-lite a:last-child {
+        grid-column: 1 / -1;
+    }
+
+    main.container {
+        width: calc(100% - 20px);
+    }
+
+    section {
+        padding: 14px;
+        margin: 12px auto;
+        border-radius: 6px;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+        margin-bottom: 14px;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+    }
+
+    p,
+    li,
+    label {
+        font-size: 0.95rem;
+    }
+
+    .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    /* Keep expense tables usable without squeezing columns too much. */
+    #rows td,
+    #rows th {
+        white-space: nowrap;
+    }
+
+    footer {
+        margin-top: 18px;
+        padding: 12px 8px;
+        font-size: 0.9rem;
+    }
+}
